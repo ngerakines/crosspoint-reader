@@ -82,6 +82,8 @@ python fontconvert.py ubuntu_8_regular 8 \
   --additional-intervals 0x05D0,0x05EA "${ARABIC_INTERVALS[@]}" \
   --glyph-x-nudge 0x31,16 > ../builtinFonts/ubuntu_8_regular.h
 
+./convert-charreader-fonts.sh
+
 echo ""
 echo "Running compression verification..."
 python verify_compression.py ../builtinFonts/

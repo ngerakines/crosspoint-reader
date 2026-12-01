@@ -64,6 +64,45 @@ ruby -rdigest -e 'puts [
 ].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
 ))"
 
+# Character Reader's IBM Plex faces (convert-charreader-fonts.sh).
+echo "#define CHAR_CAPS_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexcond_7_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
+echo "#define CHAR_18_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexsans_9_regular.h",
+  "./plexsans_9_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
+echo "#define CHAR_20_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexsans_10_regular.h",
+  "./plexsans_10_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
+echo "#define CHAR_24_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexsans_12_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
+echo "#define CHAR_30_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexsans_14_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
+echo "#define CHAR_46_FONT_ID ($(
+ruby -rdigest -e 'puts [
+  "./plexnum_22_bold.h",
+].map{|f| Digest::SHA256.hexdigest(File.read(f)).to_i(16) }.sum % (2 ** 32) - (2 ** 31)'
+))"
+
 FONT_ID_NAMES=(
   NOTOSANS_12_FONT_ID
   NOTOSANS_14_FONT_ID
@@ -72,6 +111,12 @@ FONT_ID_NAMES=(
   UI_10_FONT_ID
   UI_12_FONT_ID
   SMALL_FONT_ID
+  CHAR_CAPS_FONT_ID
+  CHAR_18_FONT_ID
+  CHAR_20_FONT_ID
+  CHAR_24_FONT_ID
+  CHAR_30_FONT_ID
+  CHAR_46_FONT_ID
 )
 
 echo ""

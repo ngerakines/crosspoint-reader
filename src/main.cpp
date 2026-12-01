@@ -51,6 +51,7 @@
 #include "WifiCredentialStore.h"
 #include "activities/Activity.h"
 #include "activities/ActivityManager.h"
+#include "activities/charreader/CharReaderFeature.h"
 #include "activities/settings/SdFirmwareUpdateActivity.h"
 #include "components/UITheme.h"
 #include "fontIds.h"
@@ -119,6 +120,24 @@ EpdFontFamily ui10FontFamily(10, &ui10RegularFont, &ui10BoldFont);
 EpdFont ui12RegularFont(&ubuntu_12_regular);
 EpdFont ui12BoldFont(&ubuntu_12_bold);
 EpdFontFamily ui12FontFamily(12, &ui12RegularFont, &ui12BoldFont);
+
+#if CHARREADER_ENABLED
+// IBM Plex faces for Character Reader's screens.
+EpdFont charCapsFont(&plexcond_7_bold);
+EpdFontFamily charCapsFontFamily(7, &charCapsFont);
+EpdFont char18RegularFont(&plexsans_9_regular);
+EpdFont char18BoldFont(&plexsans_9_bold);
+EpdFontFamily char18FontFamily(9, &char18RegularFont, &char18BoldFont);
+EpdFont char20RegularFont(&plexsans_10_regular);
+EpdFont char20BoldFont(&plexsans_10_bold);
+EpdFontFamily char20FontFamily(10, &char20RegularFont, &char20BoldFont);
+EpdFont char24Font(&plexsans_12_bold);
+EpdFontFamily char24FontFamily(12, &char24Font);
+EpdFont char30Font(&plexsans_14_bold);
+EpdFontFamily char30FontFamily(14, &char30Font);
+EpdFont char46Font(&plexnum_22_bold);
+EpdFontFamily char46FontFamily(22, &char46Font);
+#endif  // CHARREADER_ENABLED
 
 // Definitions for SilentRestart.h. RTC_NOINIT survives ESP.restart() but not power loss.
 RTC_NOINIT_ATTR uint32_t silentRebootMagic;
@@ -667,6 +686,14 @@ void setupDisplayAndFonts(bool seamless = false) {
   renderer.insertFont(UI_10_FONT_ID, ui10FontFamily);
   renderer.insertFont(UI_12_FONT_ID, ui12FontFamily);
   renderer.insertFont(SMALL_FONT_ID, smallFontFamily);
+#if CHARREADER_ENABLED
+  renderer.insertFont(CHAR_CAPS_FONT_ID, charCapsFontFamily);
+  renderer.insertFont(CHAR_18_FONT_ID, char18FontFamily);
+  renderer.insertFont(CHAR_20_FONT_ID, char20FontFamily);
+  renderer.insertFont(CHAR_24_FONT_ID, char24FontFamily);
+  renderer.insertFont(CHAR_30_FONT_ID, char30FontFamily);
+  renderer.insertFont(CHAR_46_FONT_ID, char46FontFamily);
+#endif  // CHARREADER_ENABLED
 
   sdFontSystem.begin(renderer, smallFontFamily, ui10FontFamily, ui12FontFamily);
 

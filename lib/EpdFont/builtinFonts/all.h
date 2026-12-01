@@ -21,3 +21,11 @@
 #include <builtinFonts/ubuntu_12_bold.h>
 #include <builtinFonts/ubuntu_12_regular.h>
 #include <builtinFonts/ubuntu_8_regular.h>
+#include <builtinFonts/plexcond_7_bold.h>
+#include <builtinFonts/plexsans_9_regular.h>
+#include <builtinFonts/plexsans_9_bold.h>
+#include <builtinFonts/plexsans_10_regular.h>
+#include <builtinFonts/plexsans_10_bold.h>
+#include <builtinFonts/plexsans_12_bold.h>
+#include <builtinFonts/plexsans_14_bold.h>
+#include <builtinFonts/plexnum_22_bold.h>

@@ -19,6 +19,8 @@
 #include "boot_sleep/BootActivity.h"
 #include "boot_sleep/SleepActivity.h"
 #include "browser/OpdsBookBrowserActivity.h"
+#include "charreader/CharReaderEntry.h"
+#include "charreader/CharReaderFeature.h"
 #include "components/HeaderBackTapTarget.h"
 #include "components/UiAppHelpers.h"
 #include "home/CrashActivity.h"
@@ -337,6 +339,17 @@ void ActivityManager::goToPlugins() {
   replaceActivity(std::make_unique<PluginCatalogActivity>(renderer, mappedInput, /*rootMode=*/true));
 }
 
+void ActivityManager::goToCharacters() {
+#if CHARREADER_ENABLED
+  auto entry = makeCharReaderEntry(renderer, mappedInput);
+  if (!entry) {
+    LOG_ERR("ACT", "OOM: Characters screen");
+    return;
+  }
+  replaceActivity(std::move(entry));
+#endif
+}
+
 void ActivityManager::goToReader(std::string path, const bool allowFastInitialRefresh) {
   if (path.empty()) {
     goToFileBrowser("/");
@@ -384,6 +397,8 @@ void ActivityManager::goHome(HomeMenuItem initialMenuItem, bool cleanInitialRefr
       initialMenuItem = HomeMenuItem::OPDS_BROWSER;
     } else if (activityName == "CrossPointWebServer") {
       initialMenuItem = HomeMenuItem::FILE_TRANSFER;
+    } else if (activityName.rfind("Char", 0) == 0) {
+      initialMenuItem = HomeMenuItem::CHARACTERS;
     } else if (activityName == "Settings" || activityName == "SettingsList") {
       initialMenuItem = HomeMenuItem::SETTINGS_MENU;
     }
